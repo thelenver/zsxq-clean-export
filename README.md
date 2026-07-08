@@ -1,8 +1,76 @@
 # ZSXQ Clean Export
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Skill](https://img.shields.io/badge/Agent%20Skill-Codex%20%7C%20Claude%20Code%20%7C%20Hermes-blue.svg)](#quick-install)
+[![Use responsibly](https://img.shields.io/badge/Use-Personal%20backup%20only-red.svg)](DISCLAIMER.md)
+
 Export accessible Knowledge Planet / ZSXQ group content into a clean personal backup document.
 
 This project is a Codex Skill plus a deterministic Python exporter. It uses the official `zsxq-cli` authentication flow and exports only content that the currently logged-in account can access.
+
+## Quick Install
+
+GitHub does not provide a native "Install Skill" button for regular repositories. Use one of the commands below.
+
+Codex:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thelenver/zsxq-clean-export/main/install.sh | bash -s -- codex
+```
+
+Claude Code:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thelenver/zsxq-clean-export/main/install.sh | bash -s -- claude-code
+```
+
+Hermes Agent:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thelenver/zsxq-clean-export/main/install.sh | bash -s -- hermes
+```
+
+Manual install:
+
+```bash
+git clone https://github.com/thelenver/zsxq-clean-export.git
+mkdir -p ~/.codex/skills
+cp -R zsxq-clean-export ~/.codex/skills/
+```
+
+After installation, restart your agent app if needed, then invoke the Skill:
+
+```text
+$zsxq-clean-export
+```
+
+For Claude Code or Hermes, use:
+
+```text
+/zsxq-clean-export
+```
+
+## 快速安装
+
+普通 GitHub 仓库不会自动出现真正的「安装 Skill」按钮。你可以复制下面的一行命令安装。
+
+Codex：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thelenver/zsxq-clean-export/main/install.sh | bash -s -- codex
+```
+
+Claude Code：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thelenver/zsxq-clean-export/main/install.sh | bash -s -- claude-code
+```
+
+Hermes Agent：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thelenver/zsxq-clean-export/main/install.sh | bash -s -- hermes
+```
 
 ## Features
 
@@ -77,7 +145,7 @@ Optional, depending on output format:
 
 Markdown and HTML output work without those optional Python packages.
 
-## Install
+## Install Details
 
 Install or initialize the official Knowledge Planet CLI first. Then log in:
 
@@ -94,6 +162,18 @@ cp -R zsxq-clean-export ~/.codex/skills/
 ```
 
 After installation, restart Codex if needed, then mention `$zsxq-clean-export` or ask to export a Knowledge Planet group.
+
+## Agent Compatibility
+
+This repository follows the common `SKILL.md` folder pattern. The Python exporter is agent-agnostic as long as the agent can run local shell commands and access the filesystem.
+
+| Agent | Install path | Invoke |
+|---|---|---|
+| Codex | `~/.codex/skills/zsxq-clean-export` | `$zsxq-clean-export` |
+| Claude Code | `~/.claude/skills/zsxq-clean-export` | `/zsxq-clean-export` |
+| Hermes Agent | `~/.hermes/skills/zsxq-clean-export` | `/zsxq-clean-export` |
+
+The current exporter depends on the user's local `zsxq-cli` login state, so browser-only or hosted agent environments may not be able to run it directly.
 
 ## Guided Usage
 
