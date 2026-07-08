@@ -1,0 +1,4 @@
+interface:
+  display_name: "ZSXQ Clean Export"
+  short_description: "Export ZSXQ to Markdown, DOC, PDF, or HTML"
+  default_prompt: "Use $zsxq-clean-export to export a Knowledge Planet link as Markdown, DOC, PDF, or HTML."

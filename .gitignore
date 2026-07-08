@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Exported private content should not be committed.
+附件/
+images/
+*.md.export
+*全部内容.md
+*全部内容.docx
+*全部内容.pdf
+*全部内容.html
+
+# Local editor metadata.
+.idea/
+.vscode/
